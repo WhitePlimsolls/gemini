@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$USER_HOME$/fvm/versions/stable/packages/flutter_tools/gradle" name="gradle">
+                <projects>
+                  <project path="$USER_HOME$/fvm/versions/stable/packages/flutter_tools/gradle" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
+        <option name="testRunner" value="CHOOSE_PER_TEST" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleJvm" value="ms-17" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/app" />
+            <option value="$USER_HOME$/developerment/pubcache/git/flutter_plus_plugins-a1715b982fbdec46add7185b8f396a556d9ce364/packages/connectivity_plus/connectivity_plus/android" />
+            <option value="$USER_HOME$/developerment/pubcache/git/flutter_plus_plugins-a1715b982fbdec46add7185b8f396a556d9ce364/packages/device_info_plus/device_info_plus/android" />
+            <option value="$USER_HOME$/developerment/pubcache/git/flutter_plus_plugins-c986a94fc6aa1139a6d3e05908289eebf065260c/packages/package_info_plus/package_info_plus/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/flutter_inappwebview_android-1.1.3/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/flutter_native_splash-2.4.7/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/path_provider_android-2.2.10/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/shared_preferences_android-2.3.2/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/sqflite-2.3.3+1/android" />
+            <option value="$USER_HOME$/developerment/pubcache/hosted/pub.flutter-io.cn/url_launcher_android-6.3.9/android" />
+            <option value="$USER_HOME$/fvm/versions/stable/packages/flutter_tools/gradle" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

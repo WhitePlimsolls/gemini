@@ -1,0 +1,9 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path_android: "assets/images/default/app_icon_lite.png"
+  image_path_ios: "assets/images/default/app_icon_lite.png"
+  adaptive_icon_background: "assets/images/default/app_icon_back_lite.png"
+  adaptive_icon_foreground: "assets/images/default/app_icon_fore_lite.png"
+  min_sdk_android: 21
+  flavor: lite

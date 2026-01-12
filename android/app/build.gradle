@@ -1,0 +1,163 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader("UTF-8") { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty("flutter.versionCode")
+if (flutterVersionCode == null) {
+    flutterVersionCode = "1"
+}
+
+def flutterVersionName = localProperties.getProperty("flutter.versionName")
+if (flutterVersionName == null) {
+    flutterVersionName = "1.0"
+}
+
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+
+android {
+    namespace = "com.flyert.flyert.lite"
+    compileSdk = 35  
+    ndkVersion = "28.0.12674087"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        // sourceCompatibility = JavaVersion.VERSION_11  // 升级到 Java 11
+        // targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    // 添加 Kotlin 编译选项
+    kotlinOptions {
+        jvmTarget = '1.8'
+        // jvmTarget = '11'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.flyert.flyert.lite"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        minSdk = flutter.minSdkVersion
+        targetSdk = 35  //google play要求 api 35
+        versionCode = flutterVersionCode.toInteger()
+        versionName = flutterVersionName
+
+        // 添加 16KB 页面大小支持
+        // ndk {
+        //     abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        // }
+        // 添加 16KB 页面大小支持的清单占位符
+        manifestPlaceholders = [
+            'supportsLargeHeap': 'true'
+        ]
+    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile file(keystoreProperties['storeFile'])
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+
+    // 【修改点 1】必须添加这行维度声明
+    flavorDimensions "edition"
+
+    // 2. 定义具体的产品变种 (渠道)
+    productFlavors {
+        // Air 渠道 (轻享版)
+        air {
+            dimension "edition"
+            // 设置不同的包名 (会在原包名后追加，或者直接用 applicationId 覆盖)
+            // 方式 B: 完全独立的包名 (推荐，更清晰)
+            applicationId "com.flyert.flyert.lite"
+            // 设置 manifest 占位符，用于动态修改应用名称
+            // manifestPlaceholders = [
+            //     appName: "飞客轻享版" 
+            // ]
+        }
+        // Lite 渠道 (极速版)
+        lite {
+            dimension "edition"
+            // 小米渠道包名
+            applicationId "com.flyert.flyert.lite"
+            
+            // 小米渠道应用名
+            // manifestPlaceholders = [
+            //     appName: "飞客极速版"
+            // ]
+        }
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.release
+
+            //启用代码压缩 flutter_inappwebview报错 临时禁用
+            minifyEnabled false
+            //启用资源压缩
+            shrinkResources false
+            
+            // 混淆配置 不混淆
+            // proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+
+            // 16KB 页面大小优化
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE'
+            }
+        }
+        debug {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    // 16KB 页面大小支持配置
+    bundle {
+        language {
+            enableSplit = false
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+//项目依赖
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'  // 更新版本以兼容 Kotlin 1.8
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${kotlinVersion}"  // 更新 Kotlin 版本
+    implementation 'androidx.appcompat:appcompat:1.6.1'  // 更新版本
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    
+    // 添加 16KB 页面大小支持依赖
+    implementation 'androidx.startup:startup-runtime:1.1.1'
+}

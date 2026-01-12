@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Themes for Android 15 (API 35) and above -->
+    
+    <!-- LaunchTheme applied to the Android Window while the process is starting -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <!-- In API 35+, status and navigation bars are transparent by default for edge-to-edge -->
+        <!-- Deprecated attributes like statusBarColor are removed to avoid warnings -->
+        
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <!-- windowFullscreen might conflict with edge-to-edge if it hides bars completely, 
+             but if the goal is just to start, we keep it consistent with base or remove if 
+             it causes issues. Keeping it for now assuming splash behavior wants full stickiness. 
+             If 'System might not show edge-to-edge' persists, we might need to remove regular fullscreen.
+             For now, removing windowFullscreen to force true edge-to-edge behavior. -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <!-- NormalTheme applied once Flutter takes over -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>

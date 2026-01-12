@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
+    <mapping directory="$USER_HOME$/developerment/pubcache/git/flutter_inappwebview-fa79c7c7bcf397078e073cef518a2cf0b55a33a6" vcs="Git" />
+    <mapping directory="$USER_HOME$/developerment/pubcache/git/flutter_plus_plugins-a1715b982fbdec46add7185b8f396a556d9ce364" vcs="Git" />
+    <mapping directory="$USER_HOME$/developerment/pubcache/git/flutter_plus_plugins-c986a94fc6aa1139a6d3e05908289eebf065260c" vcs="Git" />
+    <mapping directory="$USER_HOME$/fvm/versions/custom_tcp_3.22" vcs="Git" />
+  </component>
+</project>
